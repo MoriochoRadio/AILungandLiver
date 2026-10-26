@@ -4,9 +4,9 @@
 
 > *AI-Based Diagnosis and 3D Visualization System for Liver and Lung CT Images*
 >
-> 환자가 자신의 간·폐 CT 를 업로드하면 **3D 로 재구성하고 결절 의심 부위를 표시**해주는 PyQt6 데스크탑 앱입니다. 제품명은 **L-POT**. 직전 학기 [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI) (폐 only, 정확도 78%) 를 **폐+간 다중 부위로 확장하고 정확도를 93% 로 끌어올린** 후속 프로젝트입니다. 같은 팀 **T.O.P** 에서, 본인은 직전 학기 PM 에 이어 이번엔 **QA (Quality Assurance)** 를 단독으로 맡았습니다. 2025년 2학기 의료IT공학과 *융합설계 및 프로젝트* + *DYC (Design Your Class)* 두 수업 병행 결과물입니다.
+> 환자가 자신의 간·폐 CT 를 업로드하면 **3D 로 재구성하고 결절 의심 부위를 표시**해주는 PyQt6 데스크탑 앱입니다. 제품명은 **L-POT**. 직전 학기 [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI) (폐 only, 정확도 73.1%) 를 **폐+간 다중 부위로 확장하고 팀 발표 기준 정확도 93% 에 도달한** 후속 프로젝트입니다. 같은 팀 **T.O.P** 에서, 본인은 직전 학기 PM 에 이어 이번엔 **QA (Quality Assurance)** 를 단독으로 맡았습니다. 2025년 2학기 의료IT공학과 *융합설계 및 프로젝트* + *DYC (Design Your Class)* 두 수업 병행 결과물입니다.
 
-![Status](https://img.shields.io/badge/status-preserved-blue) ![Year](https://img.shields.io/badge/year-2025--2-blue) ![Role](https://img.shields.io/badge/role-QA-orange) ![Stack](https://img.shields.io/badge/PyQt6-PyTorch%20%2B%20VTK%20%2B%20Open3D-success) ![Model](https://img.shields.io/badge/model-SpiralNet%20%2B%20PointNet%20%2B%20Transformer-red) ![Accuracy](https://img.shields.io/badge/accuracy-78%25%20→%2093%25-brightgreen) ![Organs](https://img.shields.io/badge/organs-Lung%20%2B%20Liver-yellow) ![Team](https://img.shields.io/badge/team-T.O.P-lightgrey)
+![Status](https://img.shields.io/badge/status-preserved-blue) ![Year](https://img.shields.io/badge/year-2025--2-blue) ![Role](https://img.shields.io/badge/role-QA-orange) ![Stack](https://img.shields.io/badge/PyQt6-PyTorch%20%2B%20VTK%20%2B%20Open3D-success) ![Model](https://img.shields.io/badge/model-SpiralNet%20%2B%20PointNet%20%2B%20Transformer-red) ![Accuracy](https://img.shields.io/badge/accuracy-73.1%25%20→%2093%25%20(team%20reported)-brightgreen) ![Organs](https://img.shields.io/badge/organs-Lung%20%2B%20Liver-yellow) ![Team](https://img.shields.io/badge/team-T.O.P-lightgrey)
 
 ![Title](assets/screenshots/title.png)
 
@@ -45,7 +45,7 @@
 
 ---
 
-## 🔄 직전 프로젝트로부터의 진화 (78% → 93%)
+## 🔄 직전 프로젝트로부터의 진화 (73.1% → 93%)
 
 ![Evolution](assets/screenshots/evolution_78_to_93.png)
 
@@ -54,6 +54,8 @@
 > **2025-1 프로젝트 (개발 결과)** — 흉부 CT 결절 검출, **정확도 78%**
 > **2025-2 프로젝트 (개선 사항)** — 흉부 **및 복부** CT 결절 검출, **정확도 93%**
 
+> ⚠ **수치 정정 (2026-10)** — 위 발표의 "정확도 78%"는 직전 학기 **F1 Score 최고값 0.78을 정확도로 잘못 인용한 것**입니다. 2025-1 발표 원본의 실제 정확도는 **73.1% (234건 중 171건)** 입니다 ([LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI) 참조). 93% 는 2025-2 발표 자료에 총계로만 남아 있고, 테스트셋 구성과 폐·간 부위별 분해는 어느 산출물에도 기록되어 있지 않습니다. 아래 표와 본문은 정정한 값으로 적었습니다. 발표 이미지는 당시 자료 그대로 둡니다.
+
 | 항목 | 25-1 LungCT3DNoduleAI | **25-2 AILungandLiver (L-POT)** |
 |---|---|---|
 | 도메인 | 폐 CT 결절 | **폐 + 간 CT 결절** (다중 부위) |
@@ -61,7 +63,7 @@
 | 모델 표현 | 3D Voxel | **3D Mesh / Point Cloud** |
 | 프레임워크 | TensorFlow `.h5` | **PyTorch `.pth`** |
 | 아키텍처 | 4-branch CNN | **SpiralNet + PointNet + Transformer hybrid** |
-| **정확도** | **78%** | **★ 93%** (+15%p) |
+| **정확도** | **73.1%** (171/234) | **★ 93%** (팀 발표 · 측정 조건 미기록) |
 | 인프라 | Jupyter/Colab + Streamlit | **PyQt6 데스크탑 앱 + exe** |
 | 팀 | T.O.P (6명) | T.O.P (5명, 같은 팀명) |
 
@@ -178,7 +180,7 @@ AI 추론  [models/model_manager.py] predict_for_organ('lung'|'liver', features)
 - **출력**: `(N_vertices,)` — 결절(1)/정상(0) per-vertex 확률 (★ bounding-box 아닌 vertex-level segmentation)
 - **폐/간 동일 아키텍처, 독립 가중치**: `new_2.pth` (폐) + `mask_merged_ver4.pth` (간)
 
-> ⚠ **정직 명시**: 모델 설계·학습은 ENG/PL 팀원이 메인으로 담당했습니다. 본인 (QA) 의 역할은 모델 *성능 모니터링* — 78%→93% 검증과 품질·위험·시험 관리였습니다. 아래 [*본인 기여*](#-본인-기여-kimtaekyoung--qa-단독) 참조.
+> ⚠ **정직 명시**: 모델 설계·학습은 ENG/PL 팀원이 메인으로 담당했습니다. 본인 (QA) 의 역할은 품질·위험·시험 관리와 모델 *성능 모니터링* — 발표 수치의 출처를 원본 산출물까지 대조하는 일이었습니다 (정확도를 직접 재측정하지는 않았습니다). 아래 [*본인 기여*](#-본인-기여-kimtaekyoung--qa-단독) 참조.
 
 ---
 
@@ -218,9 +220,9 @@ L-POT 는 PyQt6 데스크탑 앱입니다:
 | 단위 시험 계획서 | 8p | 시험 환경·시나리오 |
 | 단위 시험 결과서 | 5p | 시험 결과 |
 
-### 트랙 2 — 모델 성능 모니터링 (78% → 93%)
+### 트랙 2 — 모델 성능 모니터링 (73.1% → 93%)
 
-QA 직무의 *"모델 성능 모니터링"* 은 위 [78%→93% 진화](#-직전-프로젝트로부터의-진화-78--93) 의 검증을 의미합니다. 직전 학기 폐 only 78% 모델의 한계를 알고 있었기에, 폐+간 확장 후 93% 도달까지 성능을 추적·검증하는 것이 본인 역할이었습니다.
+QA 직무의 *"모델 성능 모니터링"* 은 위 [73.1%→93% 진화](#-직전-프로젝트로부터의-진화-731--93) 의 추적을 의미합니다. 직전 학기 폐 only 모델의 한계를 알고 있었기에 폐+간 확장 후의 성능 수치를 따라갔고, 포트폴리오를 정리하며 발표 수치를 원본까지 역추적해 직전 학기 값이 F1 0.78의 오인용이었음을 확인했습니다.
 
 ### 트랙 3 — ★ 위험 관리 계획서의 자기 성찰
 
@@ -242,7 +244,7 @@ QA 직무의 *"모델 성능 모니터링"* 은 위 [78%→93% 진화](#-직전-
 
 ![Expected Effects](assets/screenshots/expected_effect.png)
 
-- **결절 탐지 정확도 93%** (목표 90% 초과, 직전 학기 폐 78% 대비 +15%p)
+- **결절 탐지 정확도 93%** (팀 발표 기준 · 목표 90% 이상. 직전 학기 폐 실측 73.1%. 두 학기의 평가 조건이 같은지는 산출물에 남아 있지 않음)
 - **폐+간 다중 부위 통합**
 - **기대 효과**: 환자가 자신의 CT 를 직접 확인 → 대기 중 불안 완화 · 질병 이해도 증진 · 치료 순응도 향상
 
@@ -320,7 +322,7 @@ from utils.helper import resource_path  # 프로젝트 루트 기준 경로 가�
 위 서술 곳곳에 흩어져 있는 *"왜 이렇게 만들었나"* 를 한곳에 압축한 요약입니다. 상세한 근거는 각 링크 섹션에 있습니다.
 
 **Q1. 왜 voxel 대신 mesh 인가?**
-직전 학기의 voxel grid + 4-branch CNN (78%) 을 3D mesh + SpiralNet hybrid (93%) 로 표현 자체를 재설계했습니다. mesh 표현이기에 bounding-box 가 아닌 vertex 단위 segmentation 출력이 가능합니다. → [진화 (78%→93%)](#-직전-프로젝트로부터의-진화-78--93) · [모델 구조](#-모델-구조--spiralnet--pointnet--transformer)
+직전 학기의 voxel grid + 4-branch CNN (73.1%) 을 3D mesh + SpiralNet hybrid (93%) 로 표현 자체를 재설계했습니다. mesh 표현이기에 bounding-box 가 아닌 vertex 단위 segmentation 출력이 가능합니다. → [진화 (73.1%→93%)](#-직전-프로젝트로부터의-진화-731--93) · [모델 구조](#-모델-구조--spiralnet--pointnet--transformer)
 
 **Q2. 폐 코드를 복사해 간 코드를 만든 것 아닌가?**
 아닙니다. 공통 로직을 `BaseCTPipeline` 부모 클래스로 올리고 장기 이름만 넘기는 3계층 OOP 구조라, 다중 부위 확장이 3줄짜리 stub 두 개로 끝납니다. → [시스템 설계](#-시스템-설계--폐간-통합-oop)
@@ -332,17 +334,17 @@ from utils.helper import resource_path  # 프로젝트 루트 기준 경로 가�
 안 해본 역할을 경험하기 위해 자발적으로 선택했습니다. PM 으로 직접 겪은 시행착오 (*"AI 모델 지식 부족"*, *"전처리 지식 부족"*) 를 QA 위험 관리 계획서의 *"치명적 위험"* 항목으로 옮겨 적을 수 있었던 것이 역할 변경의 실질적 수확입니다. → [본인 기여](#-본인-기여-kimtaekyoung--qa-단독)
 
 **Q5. 왜 TensorFlow → PyTorch, 웹앱 → 데스크탑 앱 (PyQt6) 인가?**
-전환의 명시적 이유는 당시 산출물에 보존되어 있지 않습니다 (정직 명시). 기록된 사실은, 아키텍처 재설계 (4-branch CNN → SpiralNet hybrid) 와 함께 프레임워크가 `.h5` → `.pth` 로, 인프라가 Jupyter/Colab + Streamlit 웹앱에서 PyQt6 + PyInstaller exe 로 함께 바뀌었다는 것입니다. → [진화 (78%→93%)](#-직전-프로젝트로부터의-진화-78--93)
+전환의 명시적 이유는 당시 산출물에 보존되어 있지 않습니다 (정직 명시). 기록된 사실은, 아키텍처 재설계 (4-branch CNN → SpiralNet hybrid) 와 함께 프레임워크가 `.h5` → `.pth` 로, 인프라가 Jupyter/Colab + Streamlit 웹앱에서 PyQt6 + PyInstaller exe 로 함께 바뀌었다는 것입니다. → [진화 (73.1%→93%)](#-직전-프로젝트로부터의-진화-731--93)
 
 ---
 
-## ✍️ 회고 — PM 에서 QA 로, 78% 에서 93% 로
+## ✍️ 회고 — PM 에서 QA 로, 73.1% 에서 93% 로
 
 이 프로젝트는 본인 포트폴리오에서 **의료 영상 AI 라인의 정점**이자, **같은 시스템을 두 학기에 걸쳐 다른 역할로 경험한** 기록입니다.
 
 직전 학기 [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI) 에서 본인은 PM 이었습니다. 6명 팀의 일정·진척도·산출물을 책임지면서, *"AI 모델 지식이 부족하다"*, *"전처리를 모르겠다"* 는 어려움을 직접 겪었습니다. 이번 학기에는 일부러 안 해본 역할인 QA 를 골랐습니다. 그리고 QA 로서 작성한 위험 관리 계획서에, 한 학기 전 PM 으로 겪은 그 어려움들을 *"치명적 위험"* 으로 박아 넣었습니다. 교과서에서 베낀 위험이 아니라 본인이 직접 통과한 시행착오였기에, 그 위험 평가표는 지금 봐도 가장 솔직한 산출물입니다.
 
-기술적으로도 이 프로젝트는 단순한 확장이 아니었습니다. 폐 only (78%) 에서 폐+간 (93%) 으로 부위를 늘렸고, 모델 표현을 voxel grid 에서 3D mesh 로 바꿨고 (4-branch CNN → SpiralNet+PointNet+Transformer), 인프라를 노트북·웹앱에서 PyQt6 데스크탑 앱으로 옮겼습니다. 폐와 간을 `BaseCTPipeline → OrganCTPipeline → Lung/LiverPipeline` 3계층 OOP 로 통합한 구조는, *"폐 코드를 복사해 간을 만든 게 아니다"* 라고 코드 스스로 말합니다.
+기술적으로도 이 프로젝트는 단순한 확장이 아니었습니다. 폐 only (73.1%) 에서 폐+간 (93%, 팀 발표) 으로 부위를 늘렸고, 모델 표현을 voxel grid 에서 3D mesh 로 바꿨고 (4-branch CNN → SpiralNet+PointNet+Transformer), 인프라를 노트북·웹앱에서 PyQt6 데스크탑 앱으로 옮겼습니다. 폐와 간을 `BaseCTPipeline → OrganCTPipeline → Lung/LiverPipeline` 3계층 OOP 로 통합한 구조는, *"폐 코드를 복사해 간을 만든 게 아니다"* 라고 코드 스스로 말합니다.
 
 남기고 싶은 것은 결과 숫자 (93%) 가 아니라 과정입니다. `main.py` 라는 실행 불가능한 화석, `:contentReference[]` GPT 마커, `new_2.pth` 같은 시행착오 파일명 — 이런 흔적들이 *"학부 3학년이 처음 폐·간 AI 데스크탑 앱을 만들며 더듬거린 과정"* 을 정직하게 보여줍니다. PM 으로 팀을 이끌어 보고, QA 로 품질·위험·시험을 따져 본 두 학기의 경험이, 의료IT·병원정보시스템 분야로 나아가려는 본인에게 코드보다 오래 남을 것 같습니다.
 
@@ -352,7 +354,7 @@ from utils.helper import resource_path  # 프로젝트 루트 기준 경로 가�
 
 ### ★ 의료 영상 AI 라인 (3-step 진화)
 - **MAC** (2024-II) — 메디컬 트윈 폐혈관 모델 *(3D 기술 베이스)*
-- [`LungCT3DNoduleAI`](https://github.com/MoriochoRadio/LungCT3DNoduleAI) (2025-1) — 폐 CT 결절, 78% *(본인 PM)*
+- [`LungCT3DNoduleAI`](https://github.com/MoriochoRadio/LungCT3DNoduleAI) (2025-1) — 폐 CT 결절, 정확도 73.1% *(본인 PM)*
 - **AILungandLiver / L-POT** (2025-2, 본 프로젝트) — 폐+간 결절, 93% *(본인 QA)*
 
 ### 같은 환자 중심 헬스케어 라인
