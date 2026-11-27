@@ -4,9 +4,9 @@
 
 > *AI-Based Diagnosis and 3D Visualization System for Liver and Lung CT Images*
 >
-> A PyQt6 desktop app where a patient uploads their own liver/lung CT and the system **reconstructs it in 3D and marks suspected nodule regions**. The product name is **L-POT**. It is the follow-up to the previous semester's [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI) (lung only, 73.1% accuracy), **extended to multi-organ lung + liver coverage, reaching 93% accuracy as reported by the team**. On the same team, **T.O.P**, after serving as PM the previous semester, this time I took sole charge of **QA (Quality Assurance)**. It is the deliverable of two courses run in parallel — *Convergence Design and Project* + *DYC (Design Your Class)* — in the Department of Medical IT Engineering, 2nd semester of 2025.
+> A PyQt6 desktop app where a patient uploads their own liver/lung CT and the system **reconstructs it in 3D and marks suspected nodule regions**. The product name is **L-POT**. It is the follow-up to the previous semester's [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI) (lung only), **extended to multi-organ lung + liver coverage**. On the same team, **T.O.P**, after serving as PM the previous semester, this time I took sole charge of **QA (Quality Assurance)**. It is the deliverable of two courses run in parallel — *Convergence Design and Project* + *DYC (Design Your Class)* — in the Department of Medical IT Engineering, 2nd semester of 2025.
 
-![Status](https://img.shields.io/badge/status-preserved-blue) ![Year](https://img.shields.io/badge/year-2025--2-blue) ![Role](https://img.shields.io/badge/role-QA-orange) ![Stack](https://img.shields.io/badge/PyQt6-PyTorch%20%2B%20VTK%20%2B%20Open3D-success) ![Model](https://img.shields.io/badge/model-SpiralNet%20%2B%20PointNet%20%2B%20Transformer-red) ![Accuracy](https://img.shields.io/badge/accuracy-73.1%25%20→%2093%25%20(team%20reported)-brightgreen) ![Organs](https://img.shields.io/badge/organs-Lung%20%2B%20Liver-yellow) ![Team](https://img.shields.io/badge/team-T.O.P-lightgrey)
+![Status](https://img.shields.io/badge/status-preserved-blue) ![Year](https://img.shields.io/badge/year-2025--2-blue) ![Role](https://img.shields.io/badge/role-QA-orange) ![Stack](https://img.shields.io/badge/PyQt6-PyTorch%20%2B%20VTK%20%2B%20Open3D-success) ![Model](https://img.shields.io/badge/model-SpiralNet%20%2B%20PointNet%20%2B%20Transformer-red) ![Organs](https://img.shields.io/badge/organs-Lung%20%2B%20Liver-yellow) ![Team](https://img.shields.io/badge/team-T.O.P-lightgrey)
 
 ![Title](assets/screenshots/title.png)
 
@@ -45,7 +45,7 @@ To run it yourself:
 
 ---
 
-## 🔄 Evolution from the Previous Project (73.1% → 93%)
+## 🔄 What Changed from the Previous Project
 
 ![Evolution](assets/screenshots/evolution_78_to_93.png)
 
@@ -54,16 +54,16 @@ The core of this project is that it is an **extension and evolution** of the pre
 > **2025-1 project (development result)** — chest CT nodule detection, **78% accuracy**
 > **2025-2 project (improvements)** — chest **and abdominal** CT nodule detection, **93% accuracy**
 
-> ⚠ **Correction (Oct 2026)** — the "78% accuracy" on that slide **misquotes the previous semester's best F1 score of 0.78 as accuracy**. The 2025-1 presentation's actual accuracy is **73.1% (171 of 234)** (see [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI)). The 93% appears only as a total in the 2025-2 slides; the test-set composition and the lung/liver breakdown are not recorded in any deliverable. The table and text below use the corrected figures; the slide image is kept as it was.
+> ⚠ **Correction (Nov 2026)** — the "78% accuracy" on that slide **misquotes the previous semester's best F1 score of about 0.78 as accuracy**. The 2025-1 presentation's actual accuracy is **73.1% (171 of 234, patient-level test)** (see [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI)). The 93% appears on slide 6 of this 15-slide deck (apparently the DYC panel version); the 30-page final presentation says **94%** ("about 94% accuracy and f1-score", pp. 6 and 19). Judging from the best F1 stored in the weight files (lung 0.952, liver 0.946) and the validation curves in the integration-test report, it **appears to be a per-vertex validation metric**, so it **cannot be compared** with the patient-level test accuracy of 73.1%. I therefore do not put the two semesters' figures on one line. The slide image is kept as it was.
 
 | Item | 25-1 LungCT3DNoduleAI | **25-2 AILungandLiver (L-POT)** |
 |---|---|---|
 | Domain | Lung CT nodules | **Lung + liver CT nodules** (multi-organ) |
-| **My role** | **PM** (schedule · progress · preprocessing) | **★ QA** (quality · risk · testing) |
+| **My role** | **PM** (schedule · progress) + helped with preprocessing | **★ QA** (quality · risk · testing) |
 | Model representation | 3D Voxel | **3D Mesh / Point Cloud** |
 | Framework | TensorFlow `.h5` | **PyTorch `.pth`** |
 | Architecture | 4-branch CNN | **SpiralNet + PointNet + Transformer hybrid** |
-| **Accuracy** | **73.1%** (171/234) | **★ 93%** (team reported; conditions not recorded) |
+| **Reported figure** | 73.1% accuracy (171/234, patient-level test) | 93–94% (team reported; appears to be a per-vertex validation metric) — different units, not comparable |
 | Infrastructure | Jupyter/Colab + Streamlit | **PyQt6 desktop app + exe** |
 | Team | T.O.P (6 members) | T.O.P (5 members, same team name) |
 
@@ -220,13 +220,13 @@ Five documents are listed in the deliverables register with me as sole first aut
 | Unit Test Plan | 8p | test environment and scenarios |
 | Unit Test Report | 5p | test results |
 
-### Track 2 — Model Performance Monitoring (73.1% → 93%)
+### Track 2 — Checking the Model Figures
 
-The *"model performance monitoring"* duty of QA means tracking the [73.1%→93% evolution](#-evolution-from-the-previous-project-731--93) above. Knowing the limitations of the previous semester's lung-only model, I followed the performance figures through the lung+liver extension, and while preparing my portfolio I traced the reported figures back to the originals and found that the previous semester's value was a misquoted F1 of 0.78.
+The *"model performance monitoring"* duty of QA meant checking and cross-checking the figures the team reported (I did not re-measure accuracy myself). While preparing my portfolio I traced the reported figures back to the originals and found that the semester-2 slide's "78% accuracy" was a misquoted F1 of about 0.78, and that 93–94% uses different units from the previous semester's 73.1% ([correction above](#-what-changed-from-the-previous-project)).
 
-### Track 3 — ★ Self-Reflection in the Risk Management Plan
+### Track 3 — Risk Management Plan
 
-The most meaningful deliverable is the Risk Management Plan. In the risk assessment table I wrote, 5 of the 10 items are rated *"high likelihood + critical impact"*:
+This is the risk assessment table in the Risk Management Plan I submitted; 5 of the 10 items are rated *"high likelihood + critical impact"*:
 
 | Critical Risk Item | Likelihood | Impact |
 |---|---|---|
@@ -236,7 +236,7 @@ The most meaningful deliverable is the Risk Management Plan. In the risk assessm
 | Development environments and tools need to interoperate | High | Critical |
 | **Insufficient knowledge of preprocessing** | High | Critical |
 
-These risk items are not abstract textbook risks. They are **exactly the difficulties I experienced firsthand while running [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI) as PM the previous semester**. The struggles with *"insufficient AI model knowledge"* and *"insufficient preprocessing knowledge"* back then are what I, as QA, stamped into the risk assessment table as *"critical."* In effect, one semester's trial and error was distilled into the next semester's risk analysis.
+This table was inherited from the previous semester's Risk Management Plan (written by that semester's QA). The 10 items and their ratings (including the 5 critical ones) were already there; **based on the difficulties I had as PM of [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI)**, I revised three items — *"insufficient knowledge of 3D modeling"* → *"insufficient knowledge of AI models"*, *"insufficient knowledge of binarization"* → *"insufficient knowledge of preprocessing"*, *"understanding of deep learning and 3D models"* → *"understanding of deep learning and CT DICOM"* — and re-assessed all 10 items in the plan (approved 2025-09-06). The deliverables contain no record of the team taking separate countermeasures for these items.
 
 ---
 
@@ -244,7 +244,7 @@ These risk items are not abstract textbook risks. They are **exactly the difficu
 
 ![Expected Effects](assets/screenshots/expected_effect.png)
 
-- **93% nodule detection accuracy** (as reported by the team; target 90%+. The previous lung-only semester measured 73.1%; whether both semesters used the same evaluation conditions is not recorded)
+- **Team-reported accuracy 93–94%** (93% in the DYC panel version, 94% in the 30-page final presentation; the semester-2 proposal targeted 90%. It appears to be a per-vertex validation metric, so it cannot be compared with the previous semester's patient-level test accuracy of 73.1%)
 - **Integrated multi-organ lung + liver coverage**
 - **Expected impact**: patients can check their own CT directly → reduced anxiety while waiting · better understanding of their disease · improved treatment adherence
 
@@ -298,7 +298,7 @@ The panel PPT's creation date is 2021-10-28. It is a trace of a presentation tem
 
 | Material | Path | Notes |
 |---|---|---|
-| 🎤 Final presentation (15 slides) | [`docs/presentation_redacted.pptx`](docs/presentation_redacted.pptx) | Git LFS |
+| 🎤 Presentation (15 slides, apparently the DYC panel version) | [`docs/presentation_redacted.pptx`](docs/presentation_redacted.pptx) | Git LFS |
 | 🪧 Panels ×2 (department + DYC) | [`docs/panel_dept_redacted.pptx`](docs/) · panel_dyc | Git LFS |
 | 📑 User manual | [`docs/user_manual_redacted.pdf`](docs/user_manual_redacted.pdf) | Hancom HWP→PDF |
 | 📑 Development completion report | [`docs/final_report_redacted.pdf`](docs/final_report_redacted.pdf) | Hancom HWPX→PDF |
@@ -322,7 +322,7 @@ The 17 references on presentation slide 14 (National Cancer Information Center c
 A summary that condenses the *"why was it built this way"* scattered throughout the sections above into one place. Detailed evidence is in each linked section.
 
 **Q1. Why mesh instead of voxel?**
-We redesigned the representation itself, from the previous semester's voxel grid + 4-branch CNN (73.1%) to a 3D mesh + SpiralNet hybrid (93%). Because it is a mesh representation, vertex-level segmentation output is possible instead of bounding boxes. → [Evolution (73.1%→93%)](#-evolution-from-the-previous-project-731--93) · [Model Architecture](#-model-architecture--spiralnet--pointnet--transformer)
+We redesigned the representation itself, from the previous semester's voxel grid + 4-branch CNN to a 3D mesh + SpiralNet hybrid. Because it is a mesh representation, vertex-level segmentation output is possible instead of bounding boxes. → [What changed](#-what-changed-from-the-previous-project) · [Model Architecture](#-model-architecture--spiralnet--pointnet--transformer)
 
 **Q2. Wasn't the liver code just a copy of the lung code?**
 No. Shared logic was lifted into the `BaseCTPipeline` parent class and only the organ name is passed down, in a 3-layer OOP structure — so multi-organ extension ends with two 3-line stubs. → [System Design](#-system-design--unified-lung-liver-oop)
@@ -331,22 +331,22 @@ No. Shared logic was lifted into the `BaseCTPipeline` parent class and only the 
 Because existing AI solutions (VUNO, DEEP:NOID, MEDICAL IP, Quibim) are all clinician-only, and the starting problem was the patient's information gap while waiting for reading results. The positioning is not replacing diagnosis but *"a reference tool that fills the gap before and after diagnosis."* → [Problem Definition](#-problem-definition) · [Solution](#-solution--l-pot)
 
 **Q4. Why QA after PM?**
-I chose it voluntarily to experience a role I had not tried. The real payoff of the role change was being able to carry the trial and error I went through as PM (*"insufficient AI model knowledge"*, *"insufficient preprocessing knowledge"*) into the *"critical risk"* items of the QA Risk Management Plan. → [My Contributions](#-my-contributions-kimtaekyoung--solo-qa)
+I chose it voluntarily to experience a role I had not tried. The real payoff of the role change was being able to revise the previous semester's risk items — to *"insufficient knowledge of AI models"*, *"insufficient knowledge of preprocessing"* and so on — based on what I went through as PM, and re-assess them. → [My Contributions](#-my-contributions-kimtaekyoung--solo-qa)
 
 **Q5. Why TensorFlow → PyTorch, and web app → desktop app (PyQt6)?**
-The explicit reasons for the switch are not preserved in the deliverables of the time (honest disclosure). What is recorded is that, along with the architecture redesign (4-branch CNN → SpiralNet hybrid), the framework changed from `.h5` to `.pth` and the infrastructure moved from a Jupyter/Colab + Streamlit web app to a PyQt6 + PyInstaller exe. → [Evolution (73.1%→93%)](#-evolution-from-the-previous-project-731--93)
+The explicit reasons for the switch are not preserved in the deliverables of the time (honest disclosure). What is recorded is that, along with the architecture redesign (4-branch CNN → SpiralNet hybrid), the framework changed from `.h5` to `.pth` and the infrastructure moved from a Jupyter/Colab + Streamlit web app to a PyQt6 + PyInstaller exe. → [What changed](#-what-changed-from-the-previous-project)
 
 ---
 
-## ✍️ Retrospective — From PM to QA, From 73.1% to 93%
+## ✍️ Retrospective — From PM to QA
 
 This project is both the **culmination of the medical imaging AI line** in my portfolio and a record of **experiencing the same system across two semesters in different roles**.
 
-In the previous semester's [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI), I was the PM. While being responsible for the schedule, progress, and deliverables of a 6-person team, I directly ran into difficulties like *"we lack AI model knowledge"* and *"I don't understand preprocessing."* This semester I deliberately picked QA, a role I had not tried. And in the Risk Management Plan I wrote as QA, I stamped those very difficulties from my semester as PM in as *"critical risks."* Because they were not risks copied from a textbook but trial and error I had personally gone through, that risk assessment table is still the most honest deliverable when I look at it now.
+In the previous semester's [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI), I was the PM. While being responsible for the schedule, progress, and deliverables of a 6-person team, I directly ran into difficulties like *"we lack AI model knowledge"* and *"I don't understand preprocessing."* This semester I deliberately picked QA, a role I had not tried. As QA I inherited the previous semester's Risk Management Plan and revised and re-assessed its items based on those difficulties.
 
-Technically, too, this project was not a simple extension. We expanded from lung-only (73.1%) to lung+liver (93%, team reported), changed the model representation from voxel grid to 3D mesh (4-branch CNN → SpiralNet+PointNet+Transformer), and moved the infrastructure from notebooks/web app to a PyQt6 desktop app. The structure unifying lung and liver in the 3-layer OOP `BaseCTPipeline → OrganCTPipeline → Lung/LiverPipeline` lets the code itself say, *"the liver was not made by copying the lung code."*
+Technically, too, this project was not a simple extension. We expanded from lung-only to lung+liver, changed the model representation from voxel grid to 3D mesh (4-branch CNN → SpiralNet+PointNet+Transformer), and moved the infrastructure from notebooks/web app to a PyQt6 desktop app. The structure unifying lung and liver in the 3-layer OOP `BaseCTPipeline → OrganCTPipeline → Lung/LiverPipeline` lets the code itself say, *"the liver was not made by copying the lung code."*
 
-What I want to keep is not the resulting number (93%) but the process. The non-runnable fossil `main.py`, the `:contentReference[]` GPT markers, trial-and-error file names like `new_2.pth` — these traces honestly show *"the fumbling process of a third-year undergraduate building a lung/liver AI desktop app for the first time."* The two semesters of leading a team as PM and scrutinizing quality, risk, and testing as QA will, I think, stay with me longer than the code as I head toward the medical IT and hospital information systems field.
+What I want to keep is not the resulting number but the process. The non-runnable fossil `main.py`, the `:contentReference[]` GPT markers, trial-and-error file names like `new_2.pth` — these traces honestly show *"the fumbling process of a third-year undergraduate building a lung/liver AI desktop app for the first time."* The two semesters of leading a team as PM and scrutinizing quality, risk, and testing as QA will, I think, stay with me longer than the code as I head toward the medical IT and hospital information systems field.
 
 ---
 
@@ -354,8 +354,8 @@ What I want to keep is not the resulting number (93%) but the process. The non-r
 
 ### ★ Medical Imaging AI Line (3-Step Evolution)
 - **MAC** (2024-II) — medical twin pulmonary vessel model *(3D technology base)*
-- [`LungCT3DNoduleAI`](https://github.com/MoriochoRadio/LungCT3DNoduleAI) (2025-1) — lung CT nodules, 73.1% accuracy *(me: PM)*
-- **AILungandLiver / L-POT** (2025-2, this project) — lung+liver nodules, 93% *(me: QA)*
+- [`LungCT3DNoduleAI`](https://github.com/MoriochoRadio/LungCT3DNoduleAI) (2025-1) — lung CT nodules *(me: PM)*
+- **AILungandLiver / L-POT** (2025-2, this project) — lung+liver nodules *(me: QA)*
 
 ### Same Patient-Centered Healthcare Line
 - [`MedQueue`](https://github.com/MoriochoRadio/MedQueue) — real-time hospital waiting info (checked directly by patients)
