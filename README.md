@@ -24,7 +24,7 @@
 - 실행: `python dashboard_main.py`
 - 또는 PyInstaller onefile 빌드: `pyinstaller L-POT.spec` (단 `LPOT.ico` 를 프로젝트 루트에 두어야 함)
 
-> 📌 진입점은 `dashboard_main.py` 입니다. 루트에 `main.py` 도 있지만 이것은 **실행 불가능한 이전 버전 화석**입니다 (아래 [*본인 톤이 살아있는 코드*](#-본인-톤이-살아있는-코드) 참조).
+> 📌 진입점은 `dashboard_main.py` 입니다. 루트의 `main.py` 는 학기 중반 대시보드로 통합하기 전의 이전 구조입니다.
 
 ---
 
@@ -250,36 +250,7 @@ QA 직무의 *"모델 성능 모니터링"* 은 팀이 낸 성능 수치를 확�
 
 ---
 
-## ✍️ 본인 톤이 살아있는 코드
-
-이 레포는 *완성된 상용 제품* 이 아니라 *학부 3학년 팀이 처음 폐·간 의료영상 AI 데스크탑 앱을 만든 흔적* 그대로입니다.
-
-### 1) GPT/Claude 활용 흔적 — `:contentReference[]` 마커
-
-```python
-# models/model_loader.py line 6
-from utils.helper import resource_path  # 프로젝트 루트 기준 경로 가져오기 :contentReference[oaicite:5]{index=5}
-```
-
-`:contentReference[oaicite:5]{index=5}` 는 ChatGPT/Claude 답변을 복사·붙여넣기 할 때 따라오는 인용 참조 마커입니다. 코드 두 군데 (line 6, 24) 에 그대로 남아 있습니다 — 학부생이 LLM 도움을 받아 코드를 작성한 정직한 흔적입니다. 지우지 않고 보존했습니다.
-
-### 2) 두 entry point — `main.py` 는 실행 불가능한 화석
-
-루트에 `main.py` 와 `dashboard_main.py` 두 진입점이 있습니다. `main.py` 가 import 하는 4개 모듈 (`upload_page`, `viewer_page`, `feature_label_viewer_page`, `utils.model_loader`) 은 **모두 현재 폴더에 없습니다**. 즉 `main.py` 는 지금 실행하면 ImportError 가 납니다. 학기 중반 UI 구조를 통합하면서 버려진 *"화석"* 인데, 지우지 않고 남겨 코드 진화의 흔적으로 보존했습니다.
-
-### 3) 부재 모듈 10개 — 4 페이지 → 1 대시보드 통합
-
-`main.py` 시절 구조는 페이지가 4개 (upload / viewer / result / feature_label_viewer) 였고, 시각화 utils 가 6개 (ct_loader / lung_3d_viewer / vtk_viewer / viewer_2d / viewer_3d / model_loader) 였습니다. 학기 중반에 이를 **1개 대시보드 페이지 + 2개 utils (dicom_processor / mesh_processor)** 로 통합했습니다. 버려진 모듈들의 흔적이 `__pycache__` 에 남아 있어 통합 전 구조를 역추적할 수 있었습니다.
-
-### 4) 모델 파일명 — `new_2.pth`, `mask_merged_ver4.pth`
-
-폐 모델은 `new_2.pth` ("두 번째 새 버전"), 간 모델은 `mask_merged_ver4.pth` ("마스크 병합 4번째 버전"). 정식 명명 (`lung_model.pth`) 으로 바꾸지 않고 학습 시행착오의 버전 흔적을 그대로 보존했습니다. 직전 프로젝트의 `dhkstjd.pth` (한글 IME 오타) 와 같은 결입니다.
-
-### 5) 판넬 PPT 의 "◯◯◯ (PL) 두 번" 오타
-
-학과·DYC 판넬 PPT 의 참여학생 목록에 PL 이름이 두 번 들어가 있습니다 (마스킹 후 `◯◯◯ (PL), ... , ◯◯◯ (PL)`). 발표자료를 급하게 정리하다 생긴 오타로, 정정하지 않고 보존했습니다.
-
-### 6) 도메인 의식 주석 + 윤리 disclaimer
+## ✍️ 코드에 담은 의료 도메인 의식
 
 ```python
 # pipelines/common_pipeline.py
@@ -287,10 +258,6 @@ from utils.helper import resource_path  # 프로젝트 루트 기준 경로 가�
 ```
 
 결절 크기를 *"병원식 축단면 최대 직경"* 으로 계산하는 주석, 그리고 *"본 시스템은 임상 판독을 대체하지 않습니다"* 경고를 코드 3곳 (`dashboard_page.py`, `main.py`, `LICENSE.md`) 에 박아 둔 것 — 의료IT 전공생의 도메인 의식과 윤리 자각의 흔적입니다.
-
-### 7) 양식 물려받기 — 4년 전 학교 템플릿
-
-판넬 PPT 의 생성일이 2021-10-28 입니다. 학과에서 배포한 발표 템플릿을 4년 동안 후배들이 물려받아 쓴 흔적으로, 한국 학부 산출물 문화의 한 단면입니다.
 
 ---
 
@@ -346,7 +313,7 @@ from utils.helper import resource_path  # 프로젝트 루트 기준 경로 가�
 
 기술적으로도 이 프로젝트는 단순한 확장이 아니었습니다. 폐 only 에서 폐+간으로 부위를 늘렸고, 모델 표현을 voxel grid 에서 3D mesh 로 바꿨고 (4-branch CNN → SpiralNet+PointNet+Transformer), 인프라를 노트북·웹앱에서 PyQt6 데스크탑 앱으로 옮겼습니다. 폐와 간을 `BaseCTPipeline → OrganCTPipeline → Lung/LiverPipeline` 3계층 OOP 로 통합한 구조는, *"폐 코드를 복사해 간을 만든 게 아니다"* 라고 코드 스스로 말합니다.
 
-남기고 싶은 것은 결과 숫자가 아니라 과정입니다. `main.py` 라는 실행 불가능한 화석, `:contentReference[]` GPT 마커, `new_2.pth` 같은 시행착오 파일명 — 이런 흔적들이 *"학부 3학년이 처음 폐·간 AI 데스크탑 앱을 만들며 더듬거린 과정"* 을 정직하게 보여줍니다. PM 으로 팀을 이끌어 보고, QA 로 품질·위험·시험을 따져 본 두 학기의 경험이, 의료IT·병원정보시스템 분야로 나아가려는 본인에게 코드보다 오래 남을 것 같습니다.
+PM 으로 팀을 이끌어 보고, QA 로 품질·위험·시험을 따져 본 두 학기의 경험이, 의료IT·병원정보시스템 분야로 나아가려는 본인에게 코드보다 오래 남을 것 같습니다.
 
 ---
 

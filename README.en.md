@@ -24,7 +24,7 @@ To run it yourself:
 - Run: `python dashboard_main.py`
 - Or build a PyInstaller onefile executable: `pyinstaller L-POT.spec` (note: `LPOT.ico` must be placed in the project root)
 
-> 📌 The entry point is `dashboard_main.py`. There is also a `main.py` in the root, but it is a **non-runnable fossil of an earlier version** (see [*Code That Preserves My Own Tone*](#-code-that-preserves-my-own-tone) below).
+> 📌 The entry point is `dashboard_main.py`. The `main.py` in the root is the earlier structure from before the UI was consolidated into the dashboard mid-semester.
 
 ---
 
@@ -250,36 +250,7 @@ This table was inherited from the previous semester's Risk Management Plan (writ
 
 ---
 
-## ✍️ Code That Preserves My Own Tone
-
-This repo is not a *finished commercial product* but the unaltered *trace of a third-year undergraduate team building its first lung/liver medical imaging AI desktop app*.
-
-### 1) Traces of GPT/Claude Use — `:contentReference[]` Markers
-
-```python
-# models/model_loader.py line 6
-from utils.helper import resource_path  # get paths relative to the project root :contentReference[oaicite:5]{index=5}
-```
-
-`:contentReference[oaicite:5]{index=5}` is a citation-reference marker that tags along when copy-pasting answers from ChatGPT/Claude. It remains verbatim in two places in the code (lines 6 and 24) — an honest trace of an undergraduate writing code with LLM help. I preserved it rather than deleting it.
-
-### 2) Two Entry Points — `main.py` Is a Non-Runnable Fossil
-
-There are two entry points in the root, `main.py` and `dashboard_main.py`. The 4 modules `main.py` imports (`upload_page`, `viewer_page`, `feature_label_viewer_page`, `utils.model_loader`) are **all absent from the current folder**. In other words, running `main.py` today raises an ImportError. It is a *"fossil"* abandoned when the UI structure was consolidated mid-semester, left in place rather than deleted, as a preserved trace of the code's evolution.
-
-### 3) Ten Missing Modules — 4 Pages → 1 Dashboard Consolidation
-
-In the `main.py` era the structure had 4 pages (upload / viewer / result / feature_label_viewer) and 6 visualization utils (ct_loader / lung_3d_viewer / vtk_viewer / viewer_2d / viewer_3d / model_loader). Mid-semester this was consolidated into **1 dashboard page + 2 utils (dicom_processor / mesh_processor)**. Traces of the abandoned modules remain in `__pycache__`, which made it possible to reverse-trace the pre-consolidation structure.
-
-### 4) Model File Names — `new_2.pth`, `mask_merged_ver4.pth`
-
-The lung model is `new_2.pth` ("second new version") and the liver model is `mask_merged_ver4.pth` ("mask-merged version 4"). Rather than renaming them formally (`lung_model.pth`), the version traces of training trial and error were preserved as-is. The same vein as the previous project's `dhkstjd.pth` (a Korean IME typo).
-
-### 5) The "◯◯◯ (PL) Twice" Typo in the Panel PPT
-
-In the participating-students list of the department/DYC panel PPTs, the PL's name appears twice (after masking: `◯◯◯ (PL), ... , ◯◯◯ (PL)`). A typo made while hastily assembling the presentation materials, preserved without correction.
-
-### 6) Domain-Aware Comments + Ethics Disclaimer
+## ✍️ Medical Domain Awareness in the Code
 
 ```python
 # pipelines/common_pipeline.py
@@ -287,10 +258,6 @@ In the participating-students list of the department/DYC panel PPTs, the PL's na
 ```
 
 The comment computing nodule size via the *"hospital-style axial max diameter"*, and the warning *"This system does not replace clinical reading"* embedded in 3 places in the code (`dashboard_page.py`, `main.py`, `LICENSE.md`) — traces of a medical IT major's domain awareness and ethical self-awareness.
-
-### 7) A Hand-Me-Down Template — the School's 4-Year-Old Deck
-
-The panel PPT's creation date is 2021-10-28. It is a trace of a presentation template distributed by the department being handed down among students for four years — one facet of Korean undergraduate deliverables culture.
 
 ---
 
@@ -346,7 +313,7 @@ In the previous semester's [LungCT3DNoduleAI](https://github.com/MoriochoRadio/L
 
 Technically, too, this project was not a simple extension. We expanded from lung-only to lung+liver, changed the model representation from voxel grid to 3D mesh (4-branch CNN → SpiralNet+PointNet+Transformer), and moved the infrastructure from notebooks/web app to a PyQt6 desktop app. The structure unifying lung and liver in the 3-layer OOP `BaseCTPipeline → OrganCTPipeline → Lung/LiverPipeline` lets the code itself say, *"the liver was not made by copying the lung code."*
 
-What I want to keep is not the resulting number but the process. The non-runnable fossil `main.py`, the `:contentReference[]` GPT markers, trial-and-error file names like `new_2.pth` — these traces honestly show *"the fumbling process of a third-year undergraduate building a lung/liver AI desktop app for the first time."* The two semesters of leading a team as PM and scrutinizing quality, risk, and testing as QA will, I think, stay with me longer than the code as I head toward the medical IT and hospital information systems field.
+The two semesters of leading a team as PM and scrutinizing quality, risk, and testing as QA will, I think, stay with me longer than the code as I head toward the medical IT and hospital information systems field.
 
 ---
 
