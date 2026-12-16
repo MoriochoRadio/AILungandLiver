@@ -1,341 +1,161 @@
-# AILungandLiver — AI-Based Diagnosis and 3D Visualization System for Liver and Lung CT Images (L-POT)
+<img src="docs/readme/banner_en.png" width="100%" alt="L-POT — AI diagnosis support and 3D visualization for liver and lung CT. Grand Prize at the DYC project competition, Excellence Award at the design-course showcase, 12 of 12 screen function tests passed">
 
-🇰🇷 [한국어](README.md) · 🇬🇧 English
+<div align="center">
 
-> *AI-Based Diagnosis and 3D Visualization System for Liver and Lung CT Images*
->
-> A PyQt6 desktop app where a patient uploads their own liver/lung CT and the system **reconstructs it in 3D and marks suspected nodule regions**. The product name is **L-POT**. It is the follow-up to the previous semester's [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI) (lung only), **extended to multi-organ lung + liver coverage**. On the same team, **T.O.P**, after serving as PM the previous semester, this time I took sole charge of **QA (Quality Assurance)**. It is the deliverable of two courses run in parallel — *Convergence Design and Project* + *DYC (Design Your Class)* — in the Department of Medical IT Engineering, 2nd semester of 2025.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![PyQt6](https://img.shields.io/badge/PyQt6-41CD52?logo=qt&logoColor=white) ![pydicom](https://img.shields.io/badge/pydicom-555555) ![trimesh](https://img.shields.io/badge/trimesh-555555)
 
-![Status](https://img.shields.io/badge/status-preserved-blue) ![Year](https://img.shields.io/badge/year-2025--2-blue) ![Role](https://img.shields.io/badge/role-QA-orange) ![Stack](https://img.shields.io/badge/PyQt6-PyTorch%20%2B%20VTK%20%2B%20Open3D-success) ![Model](https://img.shields.io/badge/model-SpiralNet%20%2B%20PointNet%20%2B%20Transformer-red) ![Organs](https://img.shields.io/badge/organs-Lung%20%2B%20Liver-yellow) ![Team](https://img.shields.io/badge/team-T.O.P-lightgrey)
+[한국어](README.md) | **English**
 
-![Title](assets/screenshots/title.png)
+</div>
 
-> Final presentation cover — **L-POT** · Team **T.O.P** · 2025.12.02 · Ver.1.0.0
+> [!IMPORTANT]
+> This is a design-course project for academic purposes. It is not a medical device and does not replace clinical reading.
 
----
+## At a glance
 
-## ⚠ About Build/Run Status
+<table>
+<tr><th width="130" align="left">Why</th><td>Let AI find whether and where there is a nodule in a CT, so patients can look at their own CT and a 3D view as a reference</td></tr>
+<tr><th align="left">Period · team</th><td>Mar – Nov 2025 (28 weeks) · team of 6 in semester 1, team of 5 in semester 2 · Convergence Design</td></tr>
+<tr><th align="left">Tech stack</th><td>Python · PyTorch · pydicom · trimesh · PyQt6 · MS Project</td></tr>
+<tr><th align="left">My role</th><td><b>Semester 1: PM + took part in CT data collection and preprocessing → Semester 2: QA (quality · risk · testing)</b></td></tr>
+<tr><th align="left">Key results</th><td>Lung CT in semester 1 → extended <b>to liver CT</b> in semester 2<br>As QA in semester 2, tested 12 screen functions → <b>all passed</b><br>Student-Designed Convergence Course (DYC) Project Competition, <b>Grand Prize</b> (2025-2) · Design-Course Showcase, <b>Excellence Award</b> (2025-1, the semester I was PM)</td></tr>
+</table>
 
-This repo **preserves the code exactly as it was at the December 2025 presentation**. It is a PyQt6 + PyTorch desktop app and was runnable at the time of writing.
+<p align="center">
+<a href="#1-why-we-built-it">Why we built it</a> ·
+<a href="#2-what-it-does">What it does</a> ·
+<a href="#3-how-we-built-it">How we built it</a> ·
+<a href="#4-results-and-limits">Results and limits</a> ·
+<a href="#5-review">Review</a> ·
+<a href="#how-to-run">How to run</a>
+</p>
 
-To run it yourself:
-- **Model weights** (`models/new_2.pth` lung 54MB + `models/mask_merged_ver4.pth` liver 54MB) are pushed via Git LFS. Run `git lfs pull` after cloning.
-- **Training data is not included.** You must prepare public medical imaging data yourself (the deliverables state *"TCAI, Tainichi, etc."*).
-- Run: `python dashboard_main.py`
-- Or build a PyInstaller onefile executable: `pyinstaller L-POT.spec` (note: `LPOT.ico` must be placed in the project root)
+## 1. Why we built it
 
-> 📌 The entry point is `dashboard_main.py`. The `main.py` in the root is the earlier structure from before the UI was consolidated into the dashboard mid-semester.
+Early diagnosis matters for lung and liver cancer, but while patients wait for the reading they have little way to understand their own condition.
 
----
+So we built **a program where patients upload their own CT, see it in 3D, and get suspected nodules marked as a reference.**
 
-## 📚 Project Context
-
-| Item | Details |
+| Problem | Direction |
 |---|---|
-| **When** | 2nd semester, 2025 academic year (presented 2025.12.02) |
-| **Affiliation** | Dept. of Medical IT Engineering, Konyang University |
-| **Courses** | *Convergence Design and Project* + **DYC (Design Your Class)**, taken in parallel |
-| **Team** | **T.O.P** (Technology Of Prognosis, *"prediction technology"*) — same team name as the previous semester's [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI) |
-| **Team members (5)** | PM ◯◯◯ / PL ◯◯◯ / CM ◯◯◯ / **QA Kim TaeKyoung (me)** / ENG ◯◯◯ |
-| **Advisors** | Prof. Song ◯◯ + Prof. Kim ◯◯ |
-| **My (KimTaeKyoung) role** | ★ **QA (Quality Assurance), solo** — deliverable quality management · system risk management · model performance monitoring |
-| **★ Role change** | Previous semester **PM** (LungCT3DNoduleAI) → this semester **QA** — *chosen voluntarily to experience a role I had not tried* |
+| Reports full of medical terms and grayscale CT are hard for patients to understand | Turn grayscale CT into a **3D model** |
+| Existing AI reading solutions are mostly for medical staff | Patients upload **their own CT file** (DICOM, the standard medical imaging format) |
+| No way to know the abnormal area while waiting for the result | AI finds and marks **suspected nodules** — a reference that does not replace diagnosis |
 
-> 📌 **Two courses in parallel (DYC)**: This project is the deliverable of the *Convergence Design and Project* course while it was simultaneously carried out in the *DYC (Design Your Class)* course. Because the two courses had separate presentation schedules and document formats, we produced three separate materials for the same system: **the presentation PPT + the department exhibition panel + the DYC Digital Healthcare Convergence event panel**.
+## 2. What it does
 
----
-
-## 🔄 What Changed from the Previous Project
-
-![Evolution](assets/screenshots/evolution_78_to_93.png)
-
-The core of this project is that it is an **extension and evolution** of the previous semester's [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI). Slide 6 of the presentation preserves the two-semester comparison verbatim:
-
-> **2025-1 project (development result)** — chest CT nodule detection, **78% accuracy**
-> **2025-2 project (improvements)** — chest **and abdominal** CT nodule detection, **93% accuracy**
-
-> ⚠ **Correction (Nov 2026)** — the "78% accuracy" on that slide **misquotes the previous semester's best F1 score of about 0.78 as accuracy**. The 2025-1 presentation's actual accuracy is **73.1% (171 of 234, patient-level test)** (see [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI)). The 93% appears on slide 6 of this 15-slide deck (apparently the DYC panel version); the 30-page final presentation says **94%** ("about 94% accuracy and f1-score", pp. 6 and 19). Judging from the best F1 stored in the weight files (lung 0.952, liver 0.946) and the validation curves in the integration-test report, it **appears to be a per-vertex validation metric**, so it **cannot be compared** with the patient-level test accuracy of 73.1%. I therefore do not put the two semesters' figures on one line. The slide image is kept as it was.
-
-| Item | 25-1 LungCT3DNoduleAI | **25-2 AILungandLiver (L-POT)** |
+| Function | What it does | Tech |
 |---|---|---|
-| Domain | Lung CT nodules | **Lung + liver CT nodules** (multi-organ) |
-| **My role** | **PM** (schedule · progress) + helped with preprocessing | **★ QA** (quality · risk · testing) |
-| Model representation | 3D Voxel | **3D Mesh / Point Cloud** |
-| Framework | TensorFlow `.h5` | **PyTorch `.pth`** |
-| Architecture | 4-branch CNN | **SpiralNet + PointNet + Transformer hybrid** |
-| **Reported figure** | 73.1% accuracy (171/234, patient-level test) | 93–94% (team reported; appears to be a per-vertex validation metric) — different units, not comparable |
-| Infrastructure | Jupyter/Colab + Streamlit | **PyQt6 desktop app + exe** |
-| Team | T.O.P (6 members) | T.O.P (5 members, same team name) |
+| CT upload | Choose lung or liver mode and upload a CT file (DICOM ZIP) | pydicom |
+| 3D reconstruction | Stacks the CT slices into a 3D model | trimesh |
+| Suspected nodule marking | AI finds suspected nodules in the 3D data and marks them with red dots | PyTorch |
+| Result screen | Rotate the 3D view, and slide through the 2D slices | PyQt6 |
 
-This was not simply copying the lung code over to the liver. It is a **redesign that changed the representation itself from voxel grid to 3D mesh**, the infrastructure moved from notebooks/web app to a desktop app, and my own role changed from PM to QA.
+<p align="center"><img src="docs/readme/demo.gif" width="760" alt="Demo: uploading a lung CT file shows the 3D view with suspected nodules, a liver CT is analyzed the same way, then the 3D view is rotated and the 2D slices are browsed"></p>
 
----
+<p align="center"><b>Upload a CT file and the 3D view with suspected nodules appears (about 2× speed)</b><br>Lung CT analysis → liver CT analysis → rotate · zoom in 3D → browse 2D slices<br><sub>The captions in the recording are in Korean.</sub></p>
 
-## ❓ Problem Definition
+## 3. How we built it
 
-![Problem Survival](assets/screenshots/problem_survival.png)
+We built it over two semesters, and I took a different role each semester.
 
-This project started from the problems surrounding liver and lung diagnosis:
+<img src="docs/readme/two_semesters_en.png" width="100%" alt="Semester 1: team of 6, PM plus CT data collection and preprocessing, lung CT nodule detection and 3D view, Excellence Award. Semester 2: team of 5, QA, desktop program extended to liver CT, Grand Prize">
 
-1. **Lung and liver cancer = #1 and #2 in cancer mortality in Korea** — with early diagnosis, 5-year survival rates rise sharply: lung cancer 20%→61%, liver cancer 37%→70%.
-2. **Physician-centered care, passive patients** — reports written in difficult medical terminology, a lack of visual materials, and image reading that takes days. While waiting for results, patients sit in anxiety, unable to intuitively understand their own condition.
-3. **No patient-facing systems** — existing AI solutions are all clinician-only:
+My part in the build flow is shown below.
 
-![Competitors](assets/screenshots/competitors.png)
+```mermaid
+flowchart LR
+    subgraph QA["Semester 2 QA · tested the whole flow, extended to liver CT"]
+        direction LR
+        A[CT dataset collection<br/>public lung CT · TCIA] --> B[DICOM preprocessing<br/>pydicom]
+        B --> C[AI nodule detection model<br/>PyTorch]
+        C --> D[Result screen<br/>trimesh · PyQt6]
+    end
+    classDef mine fill:#FFFFFF,stroke:#C8322B,stroke-width:3px,color:#C8322B
+    classDef shared fill:#FFFFFF,stroke:#C8322B,stroke-width:2px,stroke-dasharray:5 3,color:#2B3038
+    class A mine
+    class B shared
+    style QA fill:none,stroke:#C8322B,stroke-width:2px,color:#C8322B
+```
 
-| Organ | Organization | Solution | Users |
-|---|---|---|---|
-| Lung | VUNO | Med-LungCT AI™ (MFDS 2020) | Clinicians |
-| Lung | DEEP:NOID | DEEP:LUNG (accuracy ~92.2%) | Clinicians |
-| Liver | MEDICAL IP | DeepFore (MFDS 2025) | Clinicians |
-| Liver | Quibim | QP-Liver® (European CE) | Clinicians |
+<sub>Thick red border = my part in semester 1, dashed red = done with teammates, outer border = the scope I tested as QA in semester 2</sub>
 
-→ ★ All clinician-only. **L-POT's differentiator is *"used directly by patients"***.
+### What I did
 
----
+<table>
+<tr><th width="130" align="left">Semester 1<br>PM</th><td>
+Managed owners and deadlines with <b>MS Project</b> (a scheduling tool).<br>
+Time was short, so we put <b>AI accuracy and processing logic first</b> and design later.<br>
+Used progress reports to agree on direction first, so teammates could focus on their own work.<br>
+Collected anonymized lung CT from a public archive (TCIA) and took part in preprocessing.
+</td></tr>
+<tr><th align="left">Semester 2<br>QA</th><td>
+Wrote the <b>quality and risk management plans</b> (re-assessed the semester 1 risk table).<br>
+Wrote the expected results first, then <b>tested 12 screen functions</b>.<br>
+Checked the model performance figures reported by the team against the result documents.<br>
+Presented at the Student-Designed Convergence Course review.
+</td></tr>
+</table>
 
-## 💡 Solution — L-POT
+### What I cared about most: does the extended program still work as first specified?
 
-![Solution](assets/screenshots/solution.png)
+<img src="docs/readme/unit_test_en.png" width="100%" alt="Screen function tests — six groups (buttons, CT upload, 3D view, preprocessing, AI analysis, result output), two items each, 12 of 12 passed">
 
-> *"A patient-centered AI diagnostic-support system — a reference tool that does not replace diagnosis, but fills the gap before and after it."*
+<table>
+<tr><th width="130" align="left">Situation</th><td>The program was built for lung CT; extending it to liver CT changed the screens and the processing flow</td></tr>
+<tr><th align="left">What I did</th><td>Based on the requirements analysis and detailed design documents, I <b>wrote 12 test items and their expected results first</b> (unit test plan), then ran the program and checked them one by one (unit test report)<br>I also looked at button placement and feel, asking "what if I were the user?"</td></tr>
+<tr><th align="left">Result</th><td><b>12 of 12 passed</b> (10 high-importance · 2 medium, test period 2025.11.09 – 11.13)</td></tr>
+</table>
 
-1. **Patient-centered image reading** — patients upload their own CT-DICOM directly
-2. **CT 3D visualization** — converts grayscale CT into a color 3D model to support intuitive understanding
-3. **Lung/liver AI nodule prediction** — AI automatically detects and marks nodules (abnormal regions)
+## 4. Results and limits
 
-This positioning is a consistent message across my portfolio — from [MedQueue](https://github.com/MoriochoRadio/MedQueue) (patients checking waiting status themselves) to L-POT (patients checking their own CT), *"tools for the patient, not the clinician."*
+<img src="docs/readme/screens_en.png" width="100%" alt="Left: 3D viewer and result summary, red dots are suspected nodules. Right: 2D viewer with a slider for CT slices">
 
----
-
-## 🛠️ Tech Stack
-
-| Area | Technology |
+| Item | Result |
 |---|---|
-| **GUI** | PyQt6 (desktop app) + PyInstaller (onefile exe) |
-| **Deep learning** | PyTorch (SpiralNet + PointNet + Transformer hybrid) |
-| **3D processing** | VTK · Open3D · Trimesh · scikit-image (marching cubes) |
-| **Medical imaging** | pydicom (DICOM) · nibabel (NIfTI) |
-| **Numerics** | NumPy · SciPy |
+| Scope | Lung CT in semester 1 → extended **to liver CT** in semester 2, packaged as a desktop program (exe) |
+| Screen function tests | **12 of 12 passed** (QA, semester 2) |
+| Awards | DYC Project Competition, **Grand Prize** (2025-2) · Design-Course Showcase, **Excellence Award** (2025-1) |
 
-See [`requirements.txt`](requirements.txt) for full dependencies.
+> [!WARNING]
+> **Limits** — This is a reference, not a diagnosis, so the screen always shows "This system does not replace clinical reading." The team reported model accuracy figures, but the measuring basis differed between the two semesters, so they cannot be compared side by side. As QA I checked those figures against the result documents and did not re-measure them. → [Detailed record](docs/details.en.md)
 
----
+## 5. Review
 
-## 🏗️ System Design — Unified Lung-Liver OOP
+As PM in semester 1, time was short, so I put AI accuracy and processing logic first and design after — and learned **to plan a schedule by weighing what matters most**. As QA in semester 2, I learned **to test through the eyes of the person using it**.
 
-The cleanest part of L-POT's code structure is that **lung and liver are unified through OOP abstraction**:
+**If I did it again**, as QA I would first agree with the team on how to measure performance, and compare every semester on the same basis.
 
-```
-BaseCTPipeline (shared abstraction)
-  ├── load_ct()                          load DICOM
-  ├── _compute_f1()                      compute F1
-  ├── _estimate_axial_max_diameter_mm()  "hospital-style axial max diameter"
-  └── make_result()                      result dict
-        │
-        ▼ (subclass)
-OrganCTPipeline(organ: str)
-  └── run(folder, model_manager, progress_cb)
-        │
-        ▼ (each a 3-line stub)
-LungPipeline  → super().__init__("lung")
-LiverPipeline → super().__init__("liver")
+## How to run
+
+```bash
+git clone https://github.com/MoriochoRadio/AILungandLiver.git
+cd AILungandLiver
+git lfs pull                        # two model weight files (54MB each)
+pip install -r requirements.txt
+python dashboard_main.py            # opens a desktop window (checked on Python 3.12)
 ```
 
-→ ★ **Multi-organ extension = two 3-line stubs.** The liver code was not created by copying the lung code; shared logic was lifted into the parent class and only the organ name is passed differently. Together with the *"voxel→mesh redesign,"* this is the evidence that this project is not a simple extension.
+<sub>This repository preserves the code as it was at the December 2025 presentation. CT files (DICOM ZIP) are not included.</sub>
 
-### Data Flow
+## More
 
-```
-DICOM ZIP upload
-  │  [utils/dicom_processor.py] unzip → HU conversion → [1,1,1]mm resample → lung mask
-  ▼
-Mesh generation  [utils/mesh_processor.py — 17 free functions + MeshProcessor]
-  │  marching cubes → trimesh → ICP alignment → KDTree reorder → (N,7) per-vertex features
-  ▼
-AI inference  [models/model_manager.py] predict_for_organ('lung'|'liver', features)
-  │  HybridSpiralNetPointNetTransformer → SpiralNet + PointNet/Transformer ensemble → sigmoid
-  ▼
-Results  [pipelines/common_pipeline.py] F1 + nodule diameter in mm
-  ▼
-3D visualization  [pages/dashboard_page.py] matplotlib 3D + nodule vertices in red + "does not replace clinical reading" warning
-```
-
----
-
-## 🤖 Model Architecture — SpiralNet + PointNet + Transformer
-
-The 6 classes in [`models/spiralnet.py`](models/spiralnet.py):
-
-| Class | Role |
+| Document | Contents |
 |---|---|
-| `SpiralConv` | Core — 1D convolution over spiral neighbors of mesh vertices |
-| `SpiralBlock` | SpiralConv + residual + dropout |
-| `SEBlock` | Squeeze-Excitation (channel attention) |
-| `ImprovedSpiralNet` | encoder-decoder + SE + multi-scale |
-| `SimplePointTransformerBlock` | multi-head self-attention |
-| `HybridSpiralNetPointNetTransformer` | ★ Main — ensemble of a SpiralNet branch + a PointNet/Transformer branch |
+| [Detailed description](docs/details.en.md) | The full previous README (problem definition · comparison with existing solutions · system design · model structure · record of figures · technology choices Q&A) |
+| [QA documents I wrote](docs/deliverables_authored_by_kim_taekyoung.pdf) | Quality management plan · risk management plan · unit test plan · unit test report (in Korean) |
+| [Final report](docs/final_report_redacted.pdf) · [User manual](docs/user_manual_redacted.pdf) | Team deliverables (names redacted, in Korean) |
+| [Presentation](docs/presentation_redacted.pptx) | Final presentation slides |
+| [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI) | The semester 1 lung CT project, where I was PM |
 
-- **Input**: `(N_vertices, 7)` — 3 channels of (x,y,z) coordinates + 4 channels of normal/curvature
-- **Output**: `(N_vertices,)` — per-vertex probability of nodule(1)/normal(0) (★ vertex-level segmentation, not bounding boxes)
-- **Same architecture, independent weights for lung/liver**: `new_2.pth` (lung) + `mask_merged_ver4.pth` (liver)
+## Team T.O.P
 
-> ⚠ **Honest disclosure**: The model design and training were mainly handled by the ENG/PL teammates. My role (QA) was quality, risk and test management plus model *performance monitoring* — checking reported figures against the original deliverables (I did not re-measure accuracy myself). See [*My Contributions*](#-my-contributions-kimtaekyoung--solo-qa) below.
+| Role | Work (semester 2 · team of 5) |
+|---|---|
+| PM | Proposal · completion report · schedule (MS Project) |
+| PL | Initial development plan · requirements review · integration test |
+| CM | Deliverable and configuration management |
+| **QA Kim Taekyoung** | **Quality and risk management plans · unit test plan · unit test report** |
+| ENG | Requirements analysis · design documents · user manual |
 
----
-
-## ✨ Key Features / UI
-
-L-POT is a PyQt6 desktop app:
-- Automatic DICOM ZIP extraction + HU conversion + isotropic resampling
-- Lung mode / liver mode radio selection
-- 3D viewer (matplotlib 3D, wheel zoom) + 2D CT slice slider
-- Nodule vertices highlighted in red + F1 + maximum nodule diameter (mm)
-- Ethics warning *"This system does not replace clinical reading"* displayed at all times
-
-### Demo Video
-
-<video src="assets/videos/demo.mp4" controls width="800"></video>
-
-> If the video above does not display, play [`assets/videos/demo.mp4`](assets/videos/demo.mp4) directly (1920×1080, 0:52 — the video embedded in presentation slide 12).
-
----
-
-## 👤 My Contributions (KimTaeKyoung · Solo QA)
-
-If in the previous semester's [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI) I was responsible as **PM** for schedule, progress, and deliverables, this semester I was responsible as **QA (Quality Assurance)** for quality, risk, and testing. **I deliberately picked a role I had not tried before.**
-
-![Team Org](assets/screenshots/team_org.png)
-
-My QA duties on the org chart (slide 4): **deliverable quality management · system risk management · model performance monitoring**.
-
-### Track 1 — 37 Pages of QA First-Author Deliverables
-
-Five documents are listed in the deliverables register with me as sole first author; extracted from the integrated volume, they form [`docs/deliverables_authored_by_kim_taekyoung.pdf`](docs/deliverables_authored_by_kim_taekyoung.pdf) (37 pages, teammate PII masked):
-
-| Deliverable | Pages | Content |
-|---|---|---|
-| Quality Management Plan | 11p | ISO 9126-based checklist covering 10 deliverables |
-| Risk Management Plan | 9p | assessment of 10 risk items (5 critical) |
-| Unit Test Plan | 8p | test environment and scenarios |
-| Unit Test Report | 5p | test results |
-
-### Track 2 — Checking the Model Figures
-
-The *"model performance monitoring"* duty of QA meant checking and cross-checking the figures the team reported (I did not re-measure accuracy myself). While preparing my portfolio I traced the reported figures back to the originals and found that the semester-2 slide's "78% accuracy" was a misquoted F1 of about 0.78, and that 93–94% uses different units from the previous semester's 73.1% ([correction above](#-what-changed-from-the-previous-project)).
-
-### Track 3 — Risk Management Plan
-
-This is the risk assessment table in the Risk Management Plan I submitted; 5 of the 10 items are rated *"high likelihood + critical impact"*:
-
-| Critical Risk Item | Likelihood | Impact |
-|---|---|---|
-| All team members need an understanding of CT | High | Critical |
-| **Insufficient knowledge of AI models** | High | Critical |
-| All team members need an understanding of deep learning and CT DICOM | High | Critical |
-| Development environments and tools need to interoperate | High | Critical |
-| **Insufficient knowledge of preprocessing** | High | Critical |
-
-This table was inherited from the previous semester's Risk Management Plan (written by that semester's QA). The 10 items and their ratings (including the 5 critical ones) were already there; **based on the difficulties I had as PM of [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI)**, I revised three items — *"insufficient knowledge of 3D modeling"* → *"insufficient knowledge of AI models"*, *"insufficient knowledge of binarization"* → *"insufficient knowledge of preprocessing"*, *"understanding of deep learning and 3D models"* → *"understanding of deep learning and CT DICOM"* — and re-assessed all 10 items in the plan (approved 2025-09-06). The deliverables contain no record of the team taking separate countermeasures for these items.
-
----
-
-## 🧪 Performance / Expected Impact
-
-![Expected Effects](assets/screenshots/expected_effect.png)
-
-- **Team-reported accuracy 93–94%** (93% in the DYC panel version, 94% in the 30-page final presentation; the semester-2 proposal targeted 90%. It appears to be a per-vertex validation metric, so it cannot be compared with the previous semester's patient-level test accuracy of 73.1%)
-- **Integrated multi-organ lung + liver coverage**
-- **Expected impact**: patients can check their own CT directly → reduced anxiety while waiting · better understanding of their disease · improved treatment adherence
-
----
-
-## ✍️ Medical Domain Awareness in the Code
-
-```python
-# pipelines/common_pipeline.py
-# Measure nodule size in mm using the "axial max diameter" method hospitals commonly use
-```
-
-The comment computing nodule size via the *"hospital-style axial max diameter"*, and the warning *"This system does not replace clinical reading"* embedded in 3 places in the code (`dashboard_page.py`, `main.py`, `LICENSE.md`) — traces of a medical IT major's domain awareness and ethical self-awareness.
-
----
-
-## 📂 Archive
-
-| Material | Path | Notes |
-|---|---|---|
-| 🎤 Presentation (15 slides, apparently the DYC panel version) | [`docs/presentation_redacted.pptx`](docs/presentation_redacted.pptx) | Git LFS |
-| 🪧 Panels ×2 (department + DYC) | [`docs/panel_dept_redacted.pptx`](docs/) · panel_dyc | Git LFS |
-| 📑 User manual | [`docs/user_manual_redacted.pdf`](docs/user_manual_redacted.pdf) | Hancom HWP→PDF |
-| 📑 Development completion report | [`docs/final_report_redacted.pdf`](docs/final_report_redacted.pdf) | Hancom HWPX→PDF |
-| 📑 Integrated deliverables volume (162p) | [`docs/deliverables_full_redacted.pdf`](docs/deliverables_full_redacted.pdf) | teammate PII masked |
-| ★ 📖 My first-author deliverables (37p) | [`docs/deliverables_authored_by_kim_taekyoung.pdf`](docs/deliverables_authored_by_kim_taekyoung.pdf) | QA quality·risk·testing |
-| 🤖 Model weights (lung+liver) | [`models/`](models/) | Git LFS (54 MB each) |
-| 🎬 Demo video | [`assets/videos/demo.mp4`](assets/videos/demo.mp4) | Git LFS (0:52) |
-
-> 📌 The names of the 4 teammates and 2 professors other than myself are masked as `◯◯◯` in the presentation materials, deliverables, and metadata. The medical imaging data and the original MS Project files are kept in `docs/_archive/local-only/` and are not pushed to GitHub.
-
----
-
-## 📚 References
-
-The 17 references on presentation slide 14 (National Cancer Information Center cancer mortality statistics, 5-year survival rate press releases, Cancer Support Community / Cancer.net materials on scanxiety, Radiology: AI journal articles on patient-centered image reading, and solution materials from VUNO, Deepnoid, MEDICAL IP, Quibim, etc.).
-
----
-
-## 🎯 Technology Choice Q&A — Why It Was Built This Way
-
-A summary that condenses the *"why was it built this way"* scattered throughout the sections above into one place. Detailed evidence is in each linked section.
-
-**Q1. Why mesh instead of voxel?**
-We redesigned the representation itself, from the previous semester's voxel grid + 4-branch CNN to a 3D mesh + SpiralNet hybrid. Because it is a mesh representation, vertex-level segmentation output is possible instead of bounding boxes. → [What changed](#-what-changed-from-the-previous-project) · [Model Architecture](#-model-architecture--spiralnet--pointnet--transformer)
-
-**Q2. Wasn't the liver code just a copy of the lung code?**
-No. Shared logic was lifted into the `BaseCTPipeline` parent class and only the organ name is passed down, in a 3-layer OOP structure — so multi-organ extension ends with two 3-line stubs. → [System Design](#-system-design--unified-lung-liver-oop)
-
-**Q3. Why for patients rather than clinicians?**
-Because existing AI solutions (VUNO, DEEP:NOID, MEDICAL IP, Quibim) are all clinician-only, and the starting problem was the patient's information gap while waiting for reading results. The positioning is not replacing diagnosis but *"a reference tool that fills the gap before and after diagnosis."* → [Problem Definition](#-problem-definition) · [Solution](#-solution--l-pot)
-
-**Q4. Why QA after PM?**
-I chose it voluntarily to experience a role I had not tried. The real payoff of the role change was being able to revise the previous semester's risk items — to *"insufficient knowledge of AI models"*, *"insufficient knowledge of preprocessing"* and so on — based on what I went through as PM, and re-assess them. → [My Contributions](#-my-contributions-kimtaekyoung--solo-qa)
-
-**Q5. Why TensorFlow → PyTorch, and web app → desktop app (PyQt6)?**
-The explicit reasons for the switch are not preserved in the deliverables of the time (honest disclosure). What is recorded is that, along with the architecture redesign (4-branch CNN → SpiralNet hybrid), the framework changed from `.h5` to `.pth` and the infrastructure moved from a Jupyter/Colab + Streamlit web app to a PyQt6 + PyInstaller exe. → [What changed](#-what-changed-from-the-previous-project)
-
----
-
-## ✍️ Retrospective — From PM to QA
-
-This project is both the **culmination of the medical imaging AI line** in my portfolio and a record of **experiencing the same system across two semesters in different roles**.
-
-In the previous semester's [LungCT3DNoduleAI](https://github.com/MoriochoRadio/LungCT3DNoduleAI), I was the PM. While being responsible for the schedule, progress, and deliverables of a 6-person team, I directly ran into difficulties like *"we lack AI model knowledge"* and *"I don't understand preprocessing."* This semester I deliberately picked QA, a role I had not tried. As QA I inherited the previous semester's Risk Management Plan and revised and re-assessed its items based on those difficulties.
-
-Technically, too, this project was not a simple extension. We expanded from lung-only to lung+liver, changed the model representation from voxel grid to 3D mesh (4-branch CNN → SpiralNet+PointNet+Transformer), and moved the infrastructure from notebooks/web app to a PyQt6 desktop app. The structure unifying lung and liver in the 3-layer OOP `BaseCTPipeline → OrganCTPipeline → Lung/LiverPipeline` lets the code itself say, *"the liver was not made by copying the lung code."*
-
-The two semesters of leading a team as PM and scrutinizing quality, risk, and testing as QA will, I think, stay with me longer than the code as I head toward the medical IT and hospital information systems field.
-
----
-
-## 🗂️ Related Repositories
-
-### ★ Medical Imaging AI Line (3-Step Evolution)
-- **MAC** (2024-II) — medical twin pulmonary vessel model *(3D technology base)*
-- [`LungCT3DNoduleAI`](https://github.com/MoriochoRadio/LungCT3DNoduleAI) (2025-1) — lung CT nodules *(me: PM)*
-- **AILungandLiver / L-POT** (2025-2, this project) — lung+liver nodules *(me: QA)*
-
-### Same Patient-Centered Healthcare Line
-- [`MedQueue`](https://github.com/MoriochoRadio/MedQueue) — real-time hospital waiting info (checked directly by patients)
-- [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) — location-based child drop-off tagging
-- [`ElderCaringApp`](https://github.com/MoriochoRadio/ElderCaringApp) — health monitoring for seniors living alone
-- [`sperm-ai`](https://github.com/MoriochoRadio/sperm-ai) · [`seed-project`](https://github.com/MoriochoRadio/seed-project)
-
----
-
-## License
-
-See [`LICENSE.md`](LICENSE.md) (MIT). This repo publishes the learning outcome of an undergraduate team project for portfolio purposes. Medical imaging data follows the license of each public dataset. **This system does not replace clinical reading and is a reference tool for research and educational purposes.**
-
----
-
-*Author: [MoriochoRadio](https://github.com/MoriochoRadio) (KimTaeKyoung) · Dept. of Medical IT Engineering, Konyang University · Team T.O.P QA · 2025-2 · presented 2025.12.02*
+<sub>Semester 1 was a team of 6 (PM Kim Taekyoung) · teammates' names are withheld · Konyang University, Dept. of Medical IT Engineering, 2025 Convergence Design · MIT License</sub>
